@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Bank Account</h1>
+    <p id="balance">Your Current Balance is : 0</p>
+    <input type="number" id="amount" placeholder="Enter amount" />
+    <button id="depositBtn">Deposit</button>
+    <button id="withdrawBtn">Withdraw</button>
+
+    <script>
+      let balance = 0;
+      const balanceText = document.getElementById("balance");
+      const amountInput = document.getElementById("amount");
+      const depositBtn = document.getElementById("depositBtn");
+      const withdrawBtn = document.getElementById("withdrawBtn");
+      function updateBalance() {
+        balanceText.textContent = `Your Current Balance is : ${balance}`;
+      }
+      depositBtn.addEventListener("click", () => {
+        const amount = Number(amountInput.value);
+        if (!amount || amount <= 0) {
+          alert("দয়া করে একটি বৈধ পরিমাণ লিখুন");
+          return;
+        }
+        balance += amount;
+        updateBalance();
+        amountInput.value = "";
+      });
+      withdrawBtn.addEventListener("click", () => {
+        const amount = Number(amountInput.value);
+        if (!amount || amount <= 0) {
+          alert("দয়া করে একটি বৈধ পরিমাণ লিখুন");
+          return;
+        }
+        if (amount > balance) {
+          alert("আপনার ব্যালেন্স যথেষ্ট নয়");
+          return;
+        }
+        balance -= amount;
+        updateBalance();
+        amountInput.value = "";
+      });
+    </script>
+  </body>
+</html>
